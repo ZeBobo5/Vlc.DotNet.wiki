@@ -17,8 +17,23 @@
 
 Sorry for the crappy wiki page, but I thought this information was important to share
 
-Quick and easy code (VB.Net):
+Quick and easy code for VB.Net:
 
-`VlcControl1.SetMedia(New IO.FileInfo("C:\Users\Bob\Music\MyAwesomeSong.mp3"))`
+    'Play a song
+    VlcControl1.SetMedia(New IO.FileInfo("C:\Users\Bob\Music\MyAwesomeSong.mp3"))
+    VlcControl1.Play()
+    
+    'Change/get the volume
+    VlcControl1.Audio.Volume = Num
+    
+    'Change/get the position
+    VlcControl1.Position = Num
+    
+    'Get the number of seconds in the song
+    VlcControl1.GetCurrentMedia.Duration.TotalSeconds
+    
+    'Pause and stop
+    VlcControl1.Pause()
+    VlcControl1.Stop()
 
-`VlcControl1.Play()`
+That should be enough to get you started
