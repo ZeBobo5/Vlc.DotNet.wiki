@@ -1,1 +1,20 @@
-Test
+#Using Vlc.DotNet in WinForms
+
+Since there very little documentation on this I am going to slap together a quick little page on here to let people know how to use this. I am using Visual Studio 2015 coding in VB.Net. These are the exact instructions I did in order to get VLC to play a sound file:
+
+1. Open "Manage NuGet Packages"
+1. Search "VLC.DotNet"
+1. Install all 4 (VLC.DotNet.Forms, VLC.DotNet.Core.Interops, VLC.DotNet.Core, and VLC.DotNet.Wpf)
+1. Go to your design view, right click on your Toolbox, and select "Choose Items..."
+1. Under the ".Net Framework Components" tab click "Browse..."
+1. Navigate to your current projects directory (e.g. C:\Users\Bob\Documents\Visual Studio\Projects\WindowsApplication1)
+1. Go inside the "packages" folder
+1. Go inside the "Vlc.DotNet.Forms.X.X.X\lib" folders. Choose your version (I wanted to use the net45\x64 version but it didn't work. So instead I used net45\x86)
+1. Verify "VlcControl" is check in the list and click Ok
+1. Go to your Toolbox and find the VlcControl. Add it to your form
+1. Note: I have seen many references to some C# initialization code to get this to work. I have no idea how to do that as I was unable to find those classes.
+1. So to get it to work simply go to the Properties of the VlcControl1. Go down to VlcLibDirectory, click the elipse, browse to your VLC folder (It will either be "C:\Program Files (x86)\VideoLAN\VLC" or C:\Program Files\VideoLAN\VLC"). Once you finish you can run the program and use VLC in dot net!
+
+Sorry for the crappy wiki page, but I thought this information was important to share
+
+
