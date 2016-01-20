@@ -17,4 +17,8 @@ Since there very little documentation on this I am going to slap together a quic
 
 Sorry for the crappy wiki page, but I thought this information was important to share
 
+Quick and easy code (VB.Net):
+
+VlcControl1.SetMedia(New IO.FileInfo("G:\AE\multimedia\Music\Dubstep Mix\Free_Dubstep_Mix (20 min).mp3"))
+VlcControl1.Play()
 
