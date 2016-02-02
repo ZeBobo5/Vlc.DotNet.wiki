@@ -37,3 +37,33 @@ Quick and easy code for VB.Net:
     VlcControl1.Stop()
 
 That should be enough to get you started
+
+---
+
+### Some additional info:
+You need to set the path to the correct VLC installation. This could be done in 2 ways:
+1. with the VlcLibDirectory in the object at design time. NOTE: the setting cannot be cleared. You have to destroy and re create the object. Also note that this could make a mess on x86/x64 systems as the Program Files could be x86/x64 while the library works only in x86 and with x86 VLC lib.
+1. at runtime using the events. At design time you have to set the VlcLibDirectoryNeeded event of the control to a procedure like this one:
+    Private Sub checkdir2(sender As Object, e As Forms.VlcLibDirectoryNeededEventArgs) Handles VlcControl1.VlcLibDirectoryNeeded
+        Dim aP As String
+
+        If Environment.Is64BitOperatingSystem Then
+            aP = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "VideoLAN\VLC")
+        Else
+            aP = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "VideoLAN\VLC")
+        End If
+        If Not File.Exists(Path.Combine(aP, "libvlc.dll")) Then
+            Using fbdDialog As New FolderBrowserDialog()
+                fbdDialog.Description = "Select VLC Path"
+                fbdDialog.SelectedPath = Path.Combine(aP, "VideoLAN\VLC")
+
+                If fbdDialog.ShowDialog() = DialogResult.OK Then
+                    e.VlcLibDirectory = New DirectoryInfo(fbdDialog.SelectedPath)
+                End If
+            End Using
+        Else
+            e.VlcLibDirectory = New DirectoryInfo(aP)
+        End If
+    End Sub
+
+Note: I was NOT able to have it working with objects created at runtime.
