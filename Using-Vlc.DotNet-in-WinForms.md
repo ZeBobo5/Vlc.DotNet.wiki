@@ -66,6 +66,6 @@ You need to set the path to the correct VLC installation. This could be done in 
         Else
             e.VlcLibDirectory = New DirectoryInfo(aP)
         End If
-    End Sub
+        End Sub
 
 Note: I was NOT able to have it working with objects created at runtime.
