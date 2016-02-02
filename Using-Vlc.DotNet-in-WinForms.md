@@ -42,8 +42,10 @@ That should be enough to get you started
 
 ### Some additional info:
 You need to set the path to the correct VLC installation. This could be done in 2 ways:
+
 1. with the VlcLibDirectory in the object at design time. NOTE: the setting cannot be cleared. You have to destroy and re create the object. Also note that this could make a mess on x86/x64 systems as the Program Files could be x86/x64 while the library works only in x86 and with x86 VLC lib.
 1. at runtime using the events. At design time you have to set the VlcLibDirectoryNeeded event of the control to a procedure like this one:
+
     Private Sub checkdir2(sender As Object, e As Forms.VlcLibDirectoryNeededEventArgs) Handles VlcControl1.VlcLibDirectoryNeeded
         Dim aP As String
 
