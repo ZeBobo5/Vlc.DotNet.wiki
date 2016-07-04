@@ -1,7 +1,7 @@
 Contents
 ==========
 
-Here you can find information and tutorials about stating using **our control** in **your project**!
+Here you can find information and tutorials about starting using **our control** in **your project**!
 
 1. [Using Vlc.DotNet in WinForms](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Using-Vlc.DotNet-in-WinForms)
 2. [Using Vlc.DotNet in WPF]()
