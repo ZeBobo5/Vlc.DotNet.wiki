@@ -70,6 +70,6 @@ You need to set the path to the correct VLC installation. This could be done in 
 
 ### Dynamic creation
 
-Once you have created the onbject and set all properties and event handlers you must call
+Once you have created the object and set all properties and event handlers you must call
         EndInit()
 that will perform initialization and will invoke vlclib
