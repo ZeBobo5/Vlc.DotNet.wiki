@@ -23,6 +23,8 @@ You will need 2 things:
 
 You can find all the versions available on [The official FTP](http://download.videolan.org/pub/videolan/vlc/). Pick a version, win32 or win64 depending on your target (or both!), and download the .zip file or the .7z .
 
+At time of writing (2017-08-08), this library works with 2.1.x versions all the way through 3.0.0 nightly builds.
+
 Tip : you should check your download with a tool like [HashMyFile](http://www.nirsoft.net/utils/hash_my_files.html) to be sure that your download has not been corrupted corrupted.
 
 extract the archive and put these files into a folder (example: `libvlc_x64`) that will be accessible from your application:
