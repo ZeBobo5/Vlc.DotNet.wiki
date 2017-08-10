@@ -1,3 +1,3 @@
 - [Home](https://github.com/ZeBobo5/Vlc.DotNet/wiki)
 - [Getting Started](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Getting-started)
-- [Getting Started](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Advance-using)
+- [Advance](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Advance-using)
