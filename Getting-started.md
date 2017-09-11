@@ -154,3 +154,9 @@ In your view constructor, after the call to `InitializeComponent()` :
             this.MyControl.MediaPlayer.EndInit();
             this.MyControl.MediaPlayer.Play("http://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_h264.mov");
 ```
+
+### How to debug?
+If you have a problem and pulling your hair ( which 90% of the open issues here are about ) simply add this as arguments when creating Vlc instance, to enable Vlc log.
+```
+ -vvv --extraintf=logger --verbose=2 --logfile=Logs.log 
+```
