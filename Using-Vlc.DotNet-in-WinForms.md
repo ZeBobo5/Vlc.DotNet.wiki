@@ -1,15 +1,15 @@
 #Using Vlc.DotNet in WinForms
 
-### Since there very little documentation on this I am slapped together a quick little page on here to let people know how to use this. I am using Visual Studio 2015 coding in VB.Net and these are the exact instructions I did in order to get VLC.DotNet to play a sound file:
+### Since there very little documentation on this I am slapped together a quick little page on here to let people know how to use this. I am using Visual Studio 2017 coding in VB.Net and these are the exact instructions I did in order to get VLC.DotNet to play a sound file:
 
 1. Open "Manage NuGet Packages"
 1. Search "VLC.DotNet"
 1. Install all 4 (VLC.DotNet.Forms, VLC.DotNet.Core.Interops, VLC.DotNet.Core, and VLC.DotNet.Wpf)
 1. Go to your design view, right click on your Toolbox, and select "Choose Items..."
 1. Under the ".Net Framework Components" tab click "Browse..."
-1. Navigate to your current projects directory (e.g. C:\Users\Bob\Documents\Visual Studio\Projects\WindowsApplication1)
+1. Navigate to your current projects directory (e.g. C:\Users\[username]\Documents\Visual Studio\Projects\WindowsApplication1)
 1. Go inside the "packages" folder
-1. Go inside the "Vlc.DotNet.Forms.X.X.X\lib" folders. Choose your version (I wanted to use the net45\x64 version but it didn't work. So instead I used net45\x86)
+1. Go inside the "Vlc.DotNet.Forms.X.X.X\lib" folders. Choose your proper framework library (I am trying with net45/AnyCPU)
 1. Verify "VlcControl" is checked in the list and click Ok
 1. Go to your Toolbox and find the VlcControl. Add it to your form
 1. Note: I have seen many references to some C# initialization code to get this to work (example [1](http://stackoverflow.com/questions/33087016/wpf-using-vlc-net), [2](http://vlcdotnet.codeplex.com/wikipage?title=Wpf), [3](https://github.com/RexGrammer/Vlc.DotNet-Deprecated/wiki/Using-Vlc.DotNet-in-WinForms), [4](http://stackoverflow.com/questions/27574131/how-to-use-vlc-dotnet-in-wpf)). I have no idea how to do that as I was unable to find those classes.
