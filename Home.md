@@ -3,7 +3,8 @@ Contents
 
 Here you can find information and tutorials about starting using **our control** in **your project**!
 
-[Getting Started](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Getting-started)
+- [Getting Started](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Getting-started)
+- [Can Vlc.DotNet do this?](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Is-Vlc.DotNet-able-to-do-this%3F)
 
 
 Legacy documentations:
