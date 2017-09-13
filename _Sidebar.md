@@ -1,3 +1,4 @@
 - [Home](https://github.com/ZeBobo5/Vlc.DotNet/wiki)
 - [Getting Started](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Getting-started)
+- [Can Vlc.DotNet do this?](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Is-Vlc.DotNet-able-to-do-this%3F)
 - [Advance](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Advance-using)
