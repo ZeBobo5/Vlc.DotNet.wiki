@@ -10,7 +10,7 @@ For example, let's say you want the video to loop, and you do something like thi
 ```
 public void MediaEndReached(object sender, EventArgs args)
 {
-   this.MediaPlayer.Play("<another file>", null);
+   this.MediaPlayer.Play("<another file>");
 }
 ```
 
