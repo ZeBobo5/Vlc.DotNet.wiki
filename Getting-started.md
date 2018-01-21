@@ -121,7 +121,10 @@ To be honnest, I'm not familiar enough with WinForms so that I can't tell you ho
 
 ### Vlc.DotNet.Wpf
 
-If you are creating a Wpf app that is displaying a video stream, you should use that.
+If you are creating a Wpf app that is displaying a video stream, you should probably use that. It offers a good experience for Wpf developers, at the cost of being a little more resource-intensive.
+
+If you need maximum performances, you can wrap Vlc.DotNet.WinForms in a `WinFormHost` and use it like that.
+Be aware that you will experience Airspace issues (see [#296](https://github.com/ZeBobo5/Vlc.DotNet/issues/296)) if you need to write over the video.
 
 Add the VlcControl in your UserControl/View and give it a name: 
 ```
@@ -131,28 +134,27 @@ Add the VlcControl in your UserControl/View and give it a name:
 In your view constructor, after the call to `InitializeComponent()` : 
 
 ```
-
+            string vlcLibDirectory;
             if (IntPtr.Size == 4)
             {
                 // Use 32 bits library
-                this.MyControl.MediaPlayer.VlcLibDirectory = new DirectoryInfo(Path.Combine(Environment.CurrentDirectory, "libvlc_x86"));
+                vlcLibDirectory = new DirectoryInfo(Path.Combine(Environment.CurrentDirectory, "libvlc_x86"));
             }
             else
             {
                 // Use 64 bits library
-                this.MyControl.MediaPlayer.VlcLibDirectory = new DirectoryInfo(Path.Combine(Environment.CurrentDirectory, "libvlc_x64"));
+                vlcLibDirectory = new DirectoryInfo(Path.Combine(Environment.CurrentDirectory, "libvlc_x64"));
             }
-            
+
             var options = new string[]
             {
                 // VLC options can be given here. Please refer to the VLC command line documentation.
             };
 
-            this.MyControl.MediaPlayer.VlcMediaplayerOptions = options;
+            this.MyControl.SourceProvider.CreatePlayer(vlcLibDirectory, options);
 
             // Load libvlc libraries and initializes stuff. It is important that the options (if you want to pass any) and lib directory are given before calling this method.
-            this.MyControl.MediaPlayer.EndInit();
-            this.MyControl.MediaPlayer.Play("http://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_h264.mov");
+            this.MyControl.SourceProvider.MediaPlayer.Play("http://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_h264.mov");
 ```
 
 ### How to debug?
