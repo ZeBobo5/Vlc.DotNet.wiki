@@ -5,6 +5,7 @@ Here you can find information and tutorials about starting using **our control**
 
 - [Getting Started](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Getting-started)
 - [Can Vlc.DotNet do this?](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Is-Vlc.DotNet-able-to-do-this%3F)
+- [Vlc.DotNet freezes (don't call Vlc.DotNet from a Vlc.DotNet callback)](https://github.com/ZeBobo5/Vlc.DotNet/wiki/Vlc.DotNet-freezes-(don't-call-Vlc.DotNet-from-a-Vlc.DotNet-callback))
 
 
 Legacy documentations:
