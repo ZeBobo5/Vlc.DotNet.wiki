@@ -35,7 +35,7 @@ extract the archive and put these files into a folder (example: `libvlc_x64`) th
 
 you will need to redistribute that `libvlc_x64` folder with your application.
 
-**Be careful:** You will also need to comply to [VLC's licence](https://www.videolan.org/legal.html). If I understand it correctly, it means that you must redistribute the source code with your application (only my own interpretation, please refer to someone with more legal knowledge here)
+**Be careful:** You will also need to comply to [VLC's licence](https://www.videolan.org/legal.html). If I understand it correctly, it means that you must redistribute VLC's source code with your application (only my own interpretation, please refer to someone with more legal knowledge here)
 
 ### Installing Vlc.DotNet
 Create a new project targetting the .net framework. Just install the NuGet package you picked above. The dependencies will automatically be pulled.
