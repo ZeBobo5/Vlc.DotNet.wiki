@@ -21,19 +21,23 @@ You will need 2 things:
 
 ### Getting libvlc
 
+#### With NuGet :
+[Official NuGet packages](https://www.nuget.org/packages/VideoLAN.LibVLC.Windows) - See [Documentation here](https://github.com/mfkl/libvlc-nuget)
+
+#### Manually : 
 You can find all the versions available on [The official FTP](http://download.videolan.org/pub/videolan/vlc/). Pick a version, win32 or win64 depending on your target (or both!), and download the .zip file or the .7z .
 
 At time of writing (2017-08-08), this library works with 2.1.x versions all the way through 3.0.0 nightly builds.
 
 Tip : you should check your download with a tool like [HashMyFile](http://www.nirsoft.net/utils/hash_my_files.html) to be sure that your download has not been corrupted corrupted.
 
-extract the archive and put these files into a folder (example: `libvlc_x64`) that will be accessible from your application:
+extract the archive and put these files into a folder (example: `libvlc/win-x64`) that will be accessible from your application:
 
 - `libvlc.dll`
 - `libvlccore.dll`
 - The `plugins` folder (you can remove the plugins that you are not using from that folder)
 
-you will need to redistribute that `libvlc_x64` folder with your application.
+you will need to redistribute that `libvlc/win-x64` folder with your application.
 
 **Be careful:** You will also need to comply to [VLC's licence](https://www.videolan.org/legal.html). If I understand it correctly, it means that you must redistribute VLC's source code with your application (only my own interpretation, please refer to someone with more legal knowledge here)
 
