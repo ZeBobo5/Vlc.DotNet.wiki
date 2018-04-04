@@ -37,7 +37,7 @@ extract the archive and put these files into a folder (example: `libvlc/win-x64`
 - `libvlccore.dll`
 - The `plugins` folder (you can remove the plugins that you are not using from that folder)
 
-you will need to redistribute that `libvlc/win-x64` folder with your application.
+Whichever method you choose, you will need to redistribute that `libvlc/win-x64` folder with your application.
 
 **Be careful:** You will also need to comply to [VLC's licence](https://www.videolan.org/legal.html). If I understand it correctly, it means that you must redistribute VLC's source code with your application (only my own interpretation, please refer to someone with more legal knowledge here)
 
@@ -62,17 +62,7 @@ namespace ConsoleApp1
     {
         static void Main(string[] args)
         {
-            string libDirectory;
-            if (IntPtr.Size == 4)
-            {
-                // Use 32 bits library
-                libDirectory = Path.Combine(Environment.CurrentDirectory, "libvlc_x86");
-            }
-            else
-            {
-                // Use 64 bits library
-                libDirectory = Path.Combine(Environment.CurrentDirectory, "libvlc_x64");
-            }
+            var libDirectory = new DirectoryInfo(Path.Combine(currentDirectory, "libvlc", IntPtr.Size == 4 ? "win-x86" : "win-x64"));
 
             var options = new string[]
             {
@@ -138,17 +128,7 @@ Add the VlcControl in your UserControl/View and give it a name:
 In your view constructor, after the call to `InitializeComponent()` : 
 
 ```
-            string vlcLibDirectory;
-            if (IntPtr.Size == 4)
-            {
-                // Use 32 bits library
-                vlcLibDirectory = new DirectoryInfo(Path.Combine(Environment.CurrentDirectory, "libvlc_x86"));
-            }
-            else
-            {
-                // Use 64 bits library
-                vlcLibDirectory = new DirectoryInfo(Path.Combine(Environment.CurrentDirectory, "libvlc_x64"));
-            }
+            var vlcLibDirectory = new DirectoryInfo(Path.Combine(currentDirectory, "libvlc", IntPtr.Size == 4 ? "win-x86" : "win-x64"));
 
             var options = new string[]
             {
