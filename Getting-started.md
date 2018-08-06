@@ -46,12 +46,14 @@ Create a new project targetting the .net framework. Just install the NuGet packa
 
 ## Coding with...
 
+[Samples projects can be found in the repository!](https://github.com/ZeBobo5/Vlc.DotNet/tree/develop/src/Samples)
+
 ### Vlc.DotNet.Core
 If you need to stream a video on the network, or anything more advanced than just displaying a media player in a WinForm or a WPF window, you should use this one.
 
 Here is a console application that downloads a file using a media player (you could also transcode, but that's not the point here).
 
-```
+```cs
 using System;
 using System.IO;
 using System.Threading;
@@ -111,7 +113,18 @@ namespace ConsoleApp1
 
 If you are creating a WinForms app that is displaying a video stream, you should use that.
 
-To be honnest, I'm not familiar enough with WinForms so that I can't tell you how to add the Vlc control to you application. You will find an example at https://github.com/ZeBobo5/Vlc.DotNet/tree/master/src/Samples
+You have two options when using the WinForms control : 
+- Put the control on the form with the designer. You can define your media player's options in the designer properties. Handle the VlcLibDirectoryNeeded needed event to choose the directory where to find the library.
+- After InitializeComponent, you can create your component programmatically, and add it to your form.
+
+```cs
+this.vlcControl = new Vlc.DotNet.Forms.VlcControl();
+this.vlcControl.BeginInit();
+this.vlcControl.VlcLibDirectory = /*libvlc's directory*/;
+this.vlcControl.VlcMediaplayerOptions = new[] { "-vv" };
+this.vlcControl.EndInit();
+this.Controls.Add(this.vlcControl);
+```
 
 ### Vlc.DotNet.Wpf
 
@@ -121,13 +134,13 @@ If you need maximum performances, you can wrap Vlc.DotNet.WinForms in a `WinForm
 Be aware that you will experience Airspace issues (see [#296](https://github.com/ZeBobo5/Vlc.DotNet/issues/296)) if you need to write over the video.
 
 Add the VlcControl in your UserControl/View and give it a name: 
-```
+```xml
 <Vlc:VlcControl xmlns:Vlc="clr-namespace:Vlc.DotNet.Wpf;assembly=Vlc.DotNet.Wpf" x:Name="MyControl" />
 ```
 
 In your view constructor, after the call to `InitializeComponent()` : 
 
-```
+```cs
             var vlcLibDirectory = new DirectoryInfo(Path.Combine(currentDirectory, "libvlc", IntPtr.Size == 4 ? "win-x86" : "win-x64"));
 
             var options = new string[]
@@ -144,5 +157,5 @@ In your view constructor, after the call to `InitializeComponent()` :
 ### How to debug?
 If you have a problem and pulling your hair ( which 90% of the open issues here are about ) simply add this as arguments when creating Vlc instance, to enable Vlc log.
 ```
- -vvv --extraintf=logger --verbose=2 --logfile=Logs.log 
+ "-vvv", "--extraintf=logger", "--logfile=Logs.log"
 ```
