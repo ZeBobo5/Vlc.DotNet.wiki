@@ -114,8 +114,17 @@ namespace ConsoleApp1
 If you are creating a WinForms app that is displaying a video stream, you should use that.
 
 You have two options when using the WinForms control : 
-- Put the control on the form with the designer. You can define your media player's options in the designer properties. Handle the VlcLibDirectoryNeeded needed event to choose the directory where to find the library.
-- After InitializeComponent, you can create your component programmatically, and add it to your form.
+**Option 1 :** Put the control on the form with the designer. For that, right click on an empty space on the toolbox and click `choose item` .
+
+![1](https://user-images.githubusercontent.com/10775073/47507163-8560e980-d87e-11e8-9ad1-10baf3012762.jpg)
+![2](https://user-images.githubusercontent.com/10775073/47507164-8560e980-d87e-11e8-8dc3-5d5bec241853.jpg)
+![3](https://user-images.githubusercontent.com/10775073/47507165-8560e980-d87e-11e8-8a9d-05e9e5cecf24.jpg)
+![4](https://user-images.githubusercontent.com/10775073/47507166-85f98000-d87e-11e8-9930-267fd2ddef6e.jpg)
+![5](https://user-images.githubusercontent.com/10775073/47507167-85f98000-d87e-11e8-9a84-559b14923e81.jpg)
+
+You can define your media player's options in the designer properties. Handle the VlcLibDirectoryNeeded needed event to choose the directory where to find the library.
+
+**Option 2 :** After InitializeComponent, you can create your component programmatically, and add it to your form.
 
 ```cs
 this.vlcControl = new Vlc.DotNet.Forms.VlcControl();
