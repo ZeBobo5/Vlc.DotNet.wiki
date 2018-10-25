@@ -45,6 +45,8 @@ Whichever method you choose, you will need to redistribute that `libvlc/win-x64`
 Create a new project targetting the .net framework. Just install the NuGet package you picked above. The dependencies will automatically be pulled.
 
 ### How to add Vlc control to the toolbox
+At first right click on an empty space on the toolbox and click `choose item` .
+
 ![1](https://user-images.githubusercontent.com/10775073/47507163-8560e980-d87e-11e8-9ad1-10baf3012762.jpg)
 ![2](https://user-images.githubusercontent.com/10775073/47507164-8560e980-d87e-11e8-8dc3-5d5bec241853.jpg)
 ![3](https://user-images.githubusercontent.com/10775073/47507165-8560e980-d87e-11e8-8a9d-05e9e5cecf24.jpg)
