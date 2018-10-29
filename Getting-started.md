@@ -166,5 +166,5 @@ In your view constructor, after the call to `InitializeComponent()` :
 ### How to debug?
 If you have a problem and pulling your hair ( which 90% of the open issues here are about ) simply add this as arguments when creating Vlc instance, to enable Vlc log.
 ```
- "-vvv", "--extraintf=logger", "--logfile=Logs.log"
+ "--file-logging", "-vvv", "--extraintf=logger", "--logfile=Logs.log"
 ```
