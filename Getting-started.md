@@ -137,10 +137,14 @@ this.Controls.Add(this.vlcControl);
 
 ### Vlc.DotNet.Wpf
 
-If you are creating a Wpf app that is displaying a video stream, you should probably use that. It offers a good experience for Wpf developers, at the cost of being a little more resource-intensive.
+This package was completely rewritten in 3.0 due to persistent user demand. You should probably not be using it unless you know what you're doing : Hardware accelerated rendering will not be enabled, and a lot of copies will occur, raising the CPU usage.
 
-If you need maximum performances, you can wrap Vlc.DotNet.WinForms in a `WinFormHost` and use it like that.
-Be aware that you will experience Airspace issues (see [#296](https://github.com/ZeBobo5/Vlc.DotNet/issues/296)) if you need to write over the video.
+This is slow, but might be good enough for your use case, for example if you really need a WPF-friendly image.
+
+If you need maximum performances, you can wrap Vlc.DotNet.WinForms in a `WindowsFormsHost` and use it like that.
+See [this sample](https://github.com/ZeBobo5/Vlc.DotNet/tree/develop/src/Samples/Samples.Wpf.Minimal.UsingWinForms) for how to use the WinForms control. Be aware that you will experience Airspace issues (see [#296](https://github.com/ZeBobo5/Vlc.DotNet/issues/296)) if you need to write over the video.
+
+Now that you are aware of that, here is how you'd use the WPF's VlcControl.
 
 Add the VlcControl in your UserControl/View and give it a name: 
 ```xml
@@ -164,7 +168,7 @@ In your view constructor, after the call to `InitializeComponent()` :
 ```
 
 ### How to debug?
-If you have a problem and pulling your hair ( which 90% of the open issues here are about ) simply add this as arguments when creating Vlc instance, to enable Vlc log.
+If you have a problem and pulling your hair simply add this as arguments when creating Vlc instance, to enable Vlc log.
 ```
- "--file-logging", "-vvv", "--extraintf=logger", "--logfile=Logs.log"
+ "--file-logging", "-vvv", "--logfile=Logs.log"
 ```
