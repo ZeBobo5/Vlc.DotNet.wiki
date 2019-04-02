@@ -71,7 +71,7 @@ namespace ConsoleApp1
                 // VLC options can be given here. Please refer to the VLC command line documentation.
             };
 
-            var mediaPlayer = new Vlc.DotNet.Core.VlcMediaPlayer(new DirectoryInfo(libDirectory));
+            var mediaPlayer = new Vlc.DotNet.Core.VlcMediaPlayer(libDirectory);
 
             var mediaOptions = new string[]
             {
