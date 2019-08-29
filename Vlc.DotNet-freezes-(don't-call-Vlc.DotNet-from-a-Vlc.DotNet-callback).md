@@ -20,7 +20,7 @@ Instead, do something like this:
 ```
 public void MediaEndReached(object sender, EventArgs args)
 {
-   ThreadPool.QueueUserWorkItem(() => this.MediaPlayer.Play("<another file>"));
+   ThreadPool.QueueUserWorkItem(_ => this.MediaPlayer.Play("<another file>"));
 }
 ```
 
